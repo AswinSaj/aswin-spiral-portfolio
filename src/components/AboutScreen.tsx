@@ -37,11 +37,10 @@ export default function AboutScreen({
       exit={inline ? undefined : { y: exitTo === 'bottom' ? '100%' : '-100%' }}
       transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
       style={{ willChange: 'transform' }}
-      className={`${
-        inline
-          ? 'relative w-full bg-transparent py-14 sm:py-20'
-          : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto bg-[#0a0a0a]'
-      } text-[#e8e6e1] overflow-x-hidden select-none`}
+      className={`${inline
+        ? 'relative w-full bg-transparent py-8 sm:py-12'
+        : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto bg-[#0a0a0a]'
+        } text-[#e8e6e1] overflow-x-hidden select-none`}
     >
       {/* Warm ambient glows (desktop only) */}
       {!inline && (
@@ -64,9 +63,8 @@ export default function AboutScreen({
       )}
 
       <div
-        className={`relative z-10 flex flex-col px-5 sm:px-8 md:px-12 w-full ${
-          inline ? 'gap-10 py-4' : 'min-h-screen justify-between py-5 sm:py-8'
-        }`}
+        className={`relative z-10 flex flex-col px-5 sm:px-8 md:px-12 w-full ${inline ? 'gap-6 py-2' : 'min-h-screen justify-between py-5 sm:py-8'
+          }`}
       >
         {/* Top Bar (Full width to screen extremes) */}
         <div className="flex justify-between items-center w-full">
@@ -98,12 +96,13 @@ export default function AboutScreen({
         </div>
 
         {/* Bio Statement (sized to match timeline content) */}
-        <div className="my-10 sm:my-14 max-w-5xl w-full mx-auto overflow-hidden">
+        <div className={`${inline ? 'my-2' : 'my-10 sm:my-14'} max-w-5xl w-full mx-auto`}>
           <motion.p
-            initial={{ y: '100%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 18, opacity: 0 }}
+            animate={inline ? undefined : { y: 0, opacity: 1 }}
+            whileInView={inline ? { y: 0, opacity: 1 } : undefined}
+            viewport={inline ? { once: true, amount: 0.05 } : undefined}
+            transition={{ duration: 0.75, delay: inline ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="text-base sm:text-xl font-normal leading-relaxed text-neutral-300 max-w-3xl"
           >
             {settings.aboutBio}
@@ -111,7 +110,7 @@ export default function AboutScreen({
         </div>
 
         {/* Static Orange-Lit Timeline */}
-        <div className="relative pl-8 sm:pl-12 my-8 flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto">
+        <div className={`relative pl-8 sm:pl-12 ${inline ? 'my-2' : 'my-8'} flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto`}>
           {/* Static orange gradient line */}
           <div className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#d94e28] via-[#e86b47] to-[#d94e28]/40 shadow-[0_0_12px_rgba(217,78,40,0.4)]" />
 
@@ -120,9 +119,10 @@ export default function AboutScreen({
               <motion.div
                 key={item.year}
                 initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                animate={inline ? undefined : { opacity: 1, x: 0 }}
+                whileInView={inline ? { opacity: 1, x: 0 } : undefined}
+                viewport={inline ? { once: true, amount: 0.05 } : undefined}
+                transition={{ duration: 0.55, delay: (inline ? 0 : 0.25) + idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8"
               >
                 {/* Static orange node dot */}

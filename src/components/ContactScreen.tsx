@@ -89,9 +89,10 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
           {/* Left: Email & Phone */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            animate={inline ? undefined : { opacity: 1, y: 0 }}
+            whileInView={inline ? { opacity: 1, y: 0 } : undefined}
+            viewport={inline ? { once: true, amount: 0.05 } : undefined}
+            transition={{ duration: 0.65, delay: inline ? 0.1 : 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 text-xs sm:text-sm tracking-[0.15em] uppercase"
           >
             <div>
@@ -117,9 +118,10 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
           {/* Right: Location & Social */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            animate={inline ? undefined : { opacity: 1, y: 0 }}
+            whileInView={inline ? { opacity: 1, y: 0 } : undefined}
+            viewport={inline ? { once: true, amount: 0.05 } : undefined}
+            transition={{ duration: 0.65, delay: inline ? 0.2 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 text-xs sm:text-sm tracking-[0.15em] uppercase md:text-right"
           >
             <div>

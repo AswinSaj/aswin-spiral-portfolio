@@ -227,11 +227,11 @@ export default function App() {
         </div>
 
         <section id="works-section" className="relative z-10 min-h-screen w-full bg-transparent">
-          <div className="px-6 pt-10 pb-2 text-center overflow-hidden">
+          <div className="px-6 pt-10 pb-2 text-center">
             <motion.span
-              initial={{ y: '100%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              initial={{ y: 16, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white"
             >
