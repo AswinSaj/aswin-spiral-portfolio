@@ -1,0 +1,127 @@
+import { motion } from 'motion/react';
+import { ArrowDown, ArrowUp, Menu } from 'lucide-react';
+import { SiteSettings } from '../sanity/client';
+
+interface AboutScreenProps {
+  settings: SiteSettings;
+  onBack: () => void;
+  onNext: () => void;
+  onOpenMenu: () => void;
+  enterFrom?: 'top' | 'bottom';
+  exitTo?: 'top' | 'bottom';
+}
+
+export default function AboutScreen({
+  settings,
+  onBack,
+  onNext,
+  onOpenMenu,
+  enterFrom = 'bottom',
+  exitTo = 'top',
+}: AboutScreenProps) {
+  return (
+    <motion.section
+      onWheel={(e) => {
+        const el = e.currentTarget;
+        if (el.scrollTop <= 0 && e.deltaY < -5) {
+          onBack();
+        } else if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2 && e.deltaY > 5) {
+          onNext();
+        }
+      }}
+      initial={{ y: enterFrom === 'top' ? '-100%' : '100%' }}
+      animate={{ y: 0 }}
+      exit={{ y: exitTo === 'bottom' ? '100%' : '-100%' }}
+      transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+      style={{ willChange: 'transform' }}
+      className="fixed inset-0 z-[55] h-screen w-screen bg-[#0a0a0a] text-[#e8e6e1] overflow-y-auto overflow-x-hidden select-none"
+    >
+      {/* Warm ambient glows */}
+      <div
+        className="pointer-events-none fixed -bottom-36 -left-36 w-[560px] h-[560px] rounded-full opacity-55 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
+        }}
+      />
+      <div
+        className="pointer-events-none fixed -top-36 -right-36 w-[500px] h-[500px] rounded-full opacity-45 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
+        }}
+      />
+
+      <div className="relative z-10 min-h-screen flex flex-col justify-between px-6 sm:px-12 py-8 max-w-5xl mx-auto">
+        {/* Top Bar */}
+        <div className="flex justify-between items-center">
+          <span className="text-sm sm:text-[17px] font-medium tracking-wide uppercase text-white">
+            ABOUT
+          </span>
+          <div className="flex items-center gap-4 sm:gap-6">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Home</span>
+              <ArrowUp size={15} />
+            </button>
+            <button
+              onClick={onOpenMenu}
+              className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              aria-label="Open menu"
+            >
+              <Menu size={24} />
+            </button>
+          </div>
+        </div>
+
+        {/* Bio Statement */}
+        <div className="my-12 sm:my-16">
+          <p className="text-xl sm:text-3xl md:text-4xl font-light leading-snug tracking-tight text-[#e8e6e1] max-w-4xl">
+            {settings.aboutBio}
+          </p>
+        </div>
+
+        {/* Static Orange-Lit Timeline */}
+        <div className="relative pl-8 sm:pl-12 my-8 flex-1 flex flex-col justify-center">
+          {/* Static orange gradient line */}
+          <div className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#d94e28] via-[#e86b47] to-[#d94e28]/40 shadow-[0_0_12px_rgba(217,78,40,0.4)]" />
+
+          <div className="flex flex-col gap-10 sm:gap-14 py-2">
+            {settings.timeline.map((item, idx) => (
+              <motion.div
+                key={item.year}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.15 + idx * 0.08 }}
+                className="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8"
+              >
+                {/* Static orange node dot */}
+                <span className="absolute -left-[29px] sm:-left-[41px] top-1.5 w-3 h-3 rounded-full border bg-[#d94e28] border-[#e86b47] shadow-[0_0_12px_rgba(217,78,40,0.7)]" />
+
+                <span className="text-sm sm:text-base font-medium tracking-[0.2em] text-[#e86b47] w-20 shrink-0">
+                  {item.year}
+                </span>
+                <span className="text-base sm:text-xl font-normal text-neutral-200">
+                  {item.title}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Trigger to Works */}
+        <div className="pt-8 flex justify-end">
+          <button
+            onClick={onNext}
+            className="inline-flex items-center gap-2.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+          >
+            <span>Explore Work</span>
+            <ArrowDown size={18} className="animate-bounce" />
+          </button>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
