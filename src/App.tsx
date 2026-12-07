@@ -1,9 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
-import ThreeCanvas from './components/ThreeCanvas';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import MuteButton, { soundService } from './components/MuteButton';
 import ProjectList from './components/ProjectList';
-import MenuSidebar from './components/MenuSidebar';
-import ProjectDetailsModal from './components/ProjectDetailsModal';
 import HeroIntro from './components/HeroIntro';
 import AboutScreen from './components/AboutScreen';
 import ContactScreen from './components/ContactScreen';
@@ -11,6 +8,10 @@ import { Project } from './types';
 import { usePortfolioData } from './sanity/client';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu } from 'lucide-react';
+
+const ThreeCanvas = lazy(() => import('./components/ThreeCanvas'));
+const MenuSidebar = lazy(() => import('./components/MenuSidebar'));
+const ProjectDetailsModal = lazy(() => import('./components/ProjectDetailsModal'));
 
 export default function App() {
   const { settings, projects } = usePortfolioData();
@@ -358,13 +359,15 @@ export default function App() {
               transition={{ duration: 0.6 }}
               className="w-full h-full relative"
             >
-              {/* Central WebGL Spiral Canvas */}
-              <ThreeCanvas
-                projects={projects}
-                scrollOffset={scrollOffset}
-                onSelectProject={handleSelectProject}
-                focusedProject={selectedProject}
-              />
+              {/* Central WebGL Spiral Canvas (lazy-loaded) */}
+              <Suspense fallback={null}>
+                <ThreeCanvas
+                  projects={projects}
+                  scrollOffset={scrollOffset}
+                  onSelectProject={handleSelectProject}
+                  focusedProject={selectedProject}
+                />
+              </Suspense>
 
               {/* Vertical Screen-Switch Progress Bar */}
               <div

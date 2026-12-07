@@ -49,10 +49,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 };
 
 async function fetchSanityQuery<T>(query: string): Promise<T | null> {
-  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(
+  const host = import.meta.env.PROD ? 'apicdn.sanity.io' : 'api.sanity.io';
+  const url = `https://${SANITY_PROJECT_ID}.${host}/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(
     query
   )}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetch(url, import.meta.env.PROD ? undefined : { cache: 'no-store' });
   if (!res.ok) return null;
   const json = await res.json();
   return json.result ?? null;
@@ -145,9 +146,9 @@ export function usePortfolioData() {
               description: doc.description || fallback.description,
               tags: doc.tags && doc.tags.length > 0 ? doc.tags : fallback.tags,
               url: doc.url,
-              imageUrl: doc.imageUrl,
+              imageUrl: doc.imageUrl ? `${doc.imageUrl}?w=800&auto=format` : undefined,
               drawTexture: doc.imageUrl
-                ? createImageDrawTexture(doc.imageUrl, fallback.drawTexture)
+                ? createImageDrawTexture(`${doc.imageUrl}?w=800&auto=format`, fallback.drawTexture)
                 : fallback.drawTexture,
             };
           });
