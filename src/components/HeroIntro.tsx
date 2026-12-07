@@ -74,7 +74,7 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
           inline ? 'items-center text-center mb-8' : 'mt-2'
         }`}
       >
-        <span className="overflow-hidden flex">
+        <span className="overflow-hidden flex pr-4 sm:pr-6">
           {LINE_1.map((char, idx) => (
             <motion.span
               key={idx}
@@ -91,7 +91,7 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
             </motion.span>
           ))}
         </span>
-        <span className="overflow-hidden flex">
+        <span className="overflow-hidden flex pr-4 sm:pr-6">
           {LINE_2.map((char, idx) => (
             <motion.span
               key={idx}
@@ -114,14 +114,16 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
       <div className={`relative z-10 flex flex-col gap-8 ${inline ? '' : 'mt-auto'}`}>
         {/* Middle Editorial Row */}
         <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between gap-3 lg:gap-6 text-center lg:text-left">
-          <motion.span
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs tracking-[0.18em] uppercase text-neutral-300 max-w-xs leading-relaxed"
-          >
-            {settings.heroTagline}
-          </motion.span>
+          <div className="overflow-hidden">
+            <motion.span
+              initial={{ y: '115%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="block text-xs tracking-[0.18em] uppercase text-neutral-300 max-w-xs leading-relaxed"
+            >
+              {settings.heroTagline}
+            </motion.span>
+          </div>
 
           {/* Horizontal Hairline (desktop) */}
           <motion.div
@@ -131,16 +133,18 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
             className="hidden lg:block flex-1 h-[1px] bg-neutral-800 origin-left mx-6"
           />
 
-          <motion.div
-            initial={{ opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-2 max-w-sm"
-          >
-            <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-400">
-              {settings.heroLocation}
-            </span>
-          </motion.div>
+          <div className="overflow-hidden">
+            <motion.div
+              initial={{ y: '115%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col gap-2 max-w-sm"
+            >
+              <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-400">
+                {settings.heroLocation}
+              </span>
+            </motion.div>
+          </div>
         </div>
 
         {/* Bottom Enter Trigger (desktop only) */}

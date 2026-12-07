@@ -62,7 +62,7 @@ export default function ProjectDetailsModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 20 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="w-[90vw] md:w-[68vw] max-w-4xl h-[92vh] bg-[#0a0a0a]/95 border border-neutral-800/80 rounded-3xl shadow-2xl relative overflow-y-auto flex flex-col"
+        className="w-[92vw] sm:w-[85vw] md:w-[68vw] max-w-4xl max-h-[82dvh] md:h-[90dvh] bg-[#0a0a0a]/95 border border-neutral-800/80 rounded-3xl shadow-2xl relative overflow-y-auto flex flex-col my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button at Top Right */}
