@@ -24,9 +24,9 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
       }}
       className={`${
         inline
-          ? 'relative min-h-screen w-full bg-transparent'
-          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a]'
-      } text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
+          ? 'relative w-full bg-transparent py-16 sm:py-20 gap-12'
+          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a] justify-between py-8'
+      } text-[#e8e6e1] flex flex-col px-6 sm:px-12 overflow-hidden select-none`}
     >
       {/* Warm bottom-left & top-right radial glows (desktop only) */}
       {!inline && (

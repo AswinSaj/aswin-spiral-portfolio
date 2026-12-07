@@ -39,7 +39,7 @@ export default function AboutScreen({
       style={{ willChange: 'transform' }}
       className={`${
         inline
-          ? 'relative min-h-screen w-full bg-transparent'
+          ? 'relative w-full bg-transparent py-14 sm:py-20'
           : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto bg-[#0a0a0a]'
       } text-[#e8e6e1] overflow-x-hidden select-none`}
     >
@@ -63,7 +63,11 @@ export default function AboutScreen({
         </>
       )}
 
-      <div className="relative z-10 min-h-screen flex flex-col justify-between px-5 sm:px-8 md:px-12 py-5 sm:py-8 w-full">
+      <div
+        className={`relative z-10 flex flex-col px-5 sm:px-8 md:px-12 w-full ${
+          inline ? 'gap-10 py-4' : 'min-h-screen justify-between py-5 sm:py-8'
+        }`}
+      >
         {/* Top Bar (Full width to screen extremes) */}
         <div className="flex justify-between items-center w-full">
           <div className="flex-1 flex justify-start">

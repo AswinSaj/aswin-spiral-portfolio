@@ -119,8 +119,8 @@ export default function ProjectDetailsModal({
 
           {/* Technologies Used */}
           <div className="border-t border-neutral-900 pt-5">
-            <h4 className="text-xs font-sans uppercase tracking-[0.2em] text-neutral-500 mb-3 flex items-center gap-1.5">
-              <Hash size={12} className="text-neutral-500" />
+            <h4 className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-neutral-400 mb-3 flex items-center gap-1.5">
+              <Hash size={12} className="text-neutral-400" />
               Technologies Used
             </h4>
             <div className="flex flex-wrap items-center gap-2">
