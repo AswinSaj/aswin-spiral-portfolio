@@ -34,7 +34,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   heroTagline: "HI, I'M ASWIN — A FULL STACK DEVELOPER BUILDING DIGITAL EXPERIENCES.",
   heroLocation: 'LEICESTER, UNITED KINGDOM',
   aboutBio:
-    'I build interactive web applications, intelligent automation systems and AI-powered products. I enjoy turning complex ideas into simple, scalable digital experiences.',
+    'I build web applications, automation systems and AI-powered solutions, combining full-stack development, creative frontend design and no-code tools to turn ideas into practical digital experiences.',
   timeline: [
     { year: '2021', title: 'Infosys, Software & Testing' },
     { year: '2023', title: 'Automation, Automote' },
