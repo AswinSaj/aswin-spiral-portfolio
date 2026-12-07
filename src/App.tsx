@@ -23,8 +23,11 @@ export default function App() {
     dir: 'down',
     progress: 0,
   });
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
   const [viewMode, setViewMode] = useState<'spiral' | 'list'>(() =>
-    typeof window !== 'undefined' && window.innerWidth < 768 ? 'list' : 'spiral'
+    typeof window !== 'undefined' && window.innerWidth < 1024 ? 'list' : 'spiral'
   );
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isUnmuted, setIsUnmuted] = useState(false);
@@ -42,10 +45,12 @@ export default function App() {
   const lastInteractionTime = useRef(Date.now());
   const scrollMeterRef = useRef(0);
 
-  // Keep mobile (< 768px) in list mode
+  // Keep mobile & tablet (< 1024px) in continuous scroll list mode
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 768) {
+      const small = window.innerWidth < 1024;
+      setIsMobileOrTablet(small);
+      if (small) {
         setViewMode('list');
       }
     };
@@ -170,6 +175,71 @@ export default function App() {
     }
     setIsMenuOpen(true);
   };
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  if (isMobileOrTablet) {
+    return (
+      <div className="relative w-screen h-screen overflow-y-auto overflow-x-hidden bg-[#0a0a0a] text-white select-none">
+        <div id="home-section">
+          <HeroIntro
+            inline
+            settings={settings}
+            onEnter={() => scrollToSection('about-section')}
+            onOpenMenu={() => setIsMenuOpen(true)}
+          />
+        </div>
+
+        <div id="about-section">
+          <AboutScreen
+            inline
+            settings={settings}
+            onBack={() => scrollToSection('home-section')}
+            onNext={() => scrollToSection('works-section')}
+            onOpenMenu={() => setIsMenuOpen(true)}
+          />
+        </div>
+
+        <section id="works-section" className="relative min-h-screen w-full bg-black">
+          <div className="px-6 pt-10 pb-2 text-center">
+            <span className="text-sm font-medium tracking-wide uppercase text-white">
+              WORKS
+            </span>
+          </div>
+          <ProjectList projects={projects} onSelectProject={handleSelectProject} unmuted={isUnmuted} />
+        </section>
+
+        <div id="contact-section">
+          <ContactScreen
+            inline
+            settings={settings}
+            onBack={() => scrollToSection('works-section')}
+          />
+        </div>
+
+        <MenuSidebar
+          isOpen={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          onNavigate={(target) => {
+            scrollToSection(`${target}-section`);
+          }}
+          unmutedState={isUnmuted}
+        />
+
+        <AnimatePresence>
+          {selectedProject && (
+            <ProjectDetailsModal
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+              unmutedState={isUnmuted}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  }
 
   return (
     <div

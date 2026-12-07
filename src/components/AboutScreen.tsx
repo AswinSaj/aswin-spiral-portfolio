@@ -9,6 +9,7 @@ interface AboutScreenProps {
   onOpenMenu: () => void;
   enterFrom?: 'top' | 'bottom';
   exitTo?: 'top' | 'bottom';
+  inline?: boolean;
 }
 
 export default function AboutScreen({
@@ -18,10 +19,12 @@ export default function AboutScreen({
   onOpenMenu,
   enterFrom = 'bottom',
   exitTo = 'top',
+  inline = false,
 }: AboutScreenProps) {
   return (
     <motion.section
       onWheel={(e) => {
+        if (inline) return;
         const el = e.currentTarget;
         if (el.scrollTop <= 0 && e.deltaY < -5) {
           onBack();
@@ -29,12 +32,16 @@ export default function AboutScreen({
           onNext();
         }
       }}
-      initial={{ y: enterFrom === 'top' ? '-100%' : '100%' }}
+      initial={inline ? false : { y: enterFrom === 'top' ? '-100%' : '100%' }}
       animate={{ y: 0 }}
-      exit={{ y: exitTo === 'bottom' ? '100%' : '-100%' }}
+      exit={inline ? undefined : { y: exitTo === 'bottom' ? '100%' : '-100%' }}
       transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
       style={{ willChange: 'transform' }}
-      className="fixed inset-0 z-[55] h-screen w-screen bg-[#0a0a0a] text-[#e8e6e1] overflow-y-auto overflow-x-hidden select-none"
+      className={`${
+        inline
+          ? 'relative min-h-screen w-full'
+          : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto'
+      } bg-[#0a0a0a] text-[#e8e6e1] overflow-x-hidden select-none`}
     >
       {/* Warm ambient glows */}
       <div

@@ -6,9 +6,10 @@ interface HeroIntroProps {
   settings: SiteSettings;
   onEnter: () => void;
   onOpenMenu: () => void;
+  inline?: boolean;
 }
 
-export default function HeroIntro({ settings, onEnter, onOpenMenu }: HeroIntroProps) {
+export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = false }: HeroIntroProps) {
   const LINE_1 = settings.heroFirstName.split('');
   const LINE_2 = settings.heroLastName.split('');
   return (
@@ -19,11 +20,13 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu }: HeroIntroPr
       transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
       style={{ willChange: 'transform' }}
       onWheel={(e) => {
-        if (e.deltaY > 15) {
+        if (!inline && e.deltaY > 15) {
           onEnter();
         }
       }}
-      className="fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none"
+      className={`${
+        inline ? 'relative min-h-screen w-full' : 'fixed inset-0 z-[60] h-screen w-screen'
+      } bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
     >
       {/* Evident warm ambient glows (bottom-left & top-right) */}
       <div

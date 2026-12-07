@@ -5,22 +5,25 @@ import { SiteSettings } from '../sanity/client';
 interface ContactScreenProps {
   settings: SiteSettings;
   onBack: () => void;
+  inline?: boolean;
 }
 
-export default function ContactScreen({ settings, onBack }: ContactScreenProps) {
+export default function ContactScreen({ settings, onBack, inline = false }: ContactScreenProps) {
   return (
     <motion.section
-      initial={{ y: '100%' }}
+      initial={inline ? false : { y: '100%' }}
       animate={{ y: 0 }}
-      exit={{ y: '100%' }}
+      exit={inline ? undefined : { y: '100%' }}
       transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
       style={{ willChange: 'transform' }}
       onWheel={(e) => {
-        if (e.deltaY < -15) {
+        if (!inline && e.deltaY < -15) {
           onBack();
         }
       }}
-      className="fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none"
+      className={`${
+        inline ? 'relative min-h-screen w-full' : 'fixed inset-0 z-[60] h-screen w-screen'
+      } bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
     >
       {/* Warm bottom-left & top-right radial glows */}
       <div
