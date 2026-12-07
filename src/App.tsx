@@ -183,7 +183,21 @@ export default function App() {
   if (isMobileOrTablet) {
     return (
       <div className="relative w-screen h-screen overflow-y-auto overflow-x-hidden bg-[#0a0a0a] text-white select-none">
-        <div id="home-section">
+        {/* Continuous blended ambient glows across all mobile/tablet sections */}
+        <div
+          className="pointer-events-none fixed -bottom-36 -left-36 w-[520px] h-[520px] rounded-full opacity-50 blur-3xl z-0"
+          style={{
+            background: 'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
+          }}
+        />
+        <div
+          className="pointer-events-none fixed -top-36 -right-36 w-[480px] h-[480px] rounded-full opacity-45 blur-3xl z-0"
+          style={{
+            background: 'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
+          }}
+        />
+
+        <div id="home-section" className="relative z-10">
           <HeroIntro
             inline
             settings={settings}
@@ -192,7 +206,7 @@ export default function App() {
           />
         </div>
 
-        <div id="about-section">
+        <div id="about-section" className="relative z-10">
           <AboutScreen
             inline
             settings={settings}
@@ -202,20 +216,21 @@ export default function App() {
           />
         </div>
 
-        <section id="works-section" className="relative min-h-screen w-full bg-black">
+        <section id="works-section" className="relative z-10 min-h-screen w-full bg-transparent">
           <div className="px-6 pt-10 pb-2 text-center">
-            <span className="text-sm font-medium tracking-wide uppercase text-white">
+            <span className="text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white">
               WORKS
             </span>
           </div>
           <ProjectList projects={projects} onSelectProject={handleSelectProject} unmuted={isUnmuted} />
         </section>
 
-        <div id="contact-section">
+        <div id="contact-section" className="relative z-10">
           <ContactScreen
             inline
             settings={settings}
             onBack={() => scrollToSection('works-section')}
+            onOpenMenu={() => setIsMenuOpen(true)}
           />
         </div>
 
@@ -268,13 +283,23 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.03] stardust-overlay z-10" />
 
       {/* HEADER NAVIGATION HUD */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 md:px-12 py-5 sm:py-8 flex justify-between items-center bg-gradient-to-b from-black/40 to-transparent pointer-events-none">
-        {/* Top-Left Spacer */}
-        <div className="flex-1" />
+      <header className="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 md:px-12 py-5 sm:py-8 flex justify-between items-start bg-gradient-to-b from-black/40 to-transparent pointer-events-none">
+        {/* Top-Left: About ↑ on same level as WORKS */}
+        <div className="flex-1 flex justify-start items-center pt-1 pointer-events-auto">
+          <button
+            onClick={() => {
+              setAboutEnterFrom('top');
+              setShowAbout(true);
+            }}
+            className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+          >
+            About ↑
+          </button>
+        </div>
 
         {/* Top-Center: WORKS label + Interactive MODE Selector (Spiral vs List on tablet/desktop) */}
         <div className="flex flex-col items-center gap-3 pointer-events-auto">
-          <span className="text-sm sm:text-[17px] font-medium tracking-wide uppercase text-white">
+          <span className="text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white">
             WORKS
           </span>
           <div className="hidden md:flex space-x-10 items-center">
@@ -300,17 +325,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Top-Right: About ↑ + Sandwich Menu Button */}
-        <div className="flex-1 flex justify-end items-center gap-5 sm:gap-8 pointer-events-auto">
-          <button
-            onClick={() => {
-              setAboutEnterFrom('top');
-              setShowAbout(true);
-            }}
-            className="text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
-          >
-            About ↑
-          </button>
+        {/* Top-Right: Sandwich Menu Button */}
+        <div className="flex-1 flex justify-end items-center pointer-events-auto">
           <button
             onClick={handleMenuToggle}
             className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
@@ -354,7 +370,7 @@ export default function App() {
                     className="w-full h-full bg-white rounded-full transition-transform duration-150 ease-out will-change-transform"
                     style={{
                       transform: `scaleY(${scrollSwitchProgress.progress})`,
-                      transformOrigin: scrollSwitchProgress.dir === 'up' ? 'top' : 'bottom',
+                      transformOrigin: scrollSwitchProgress.dir === 'up' ? 'bottom' : 'top',
                     }}
                   />
                 </div>
@@ -385,12 +401,12 @@ export default function App() {
       </main>
 
       {/* CORNER BADGES HUD FOOTER */}
-      <footer className="fixed bottom-8 sm:bottom-12 left-6 sm:left-12 right-6 sm:right-12 z-40 flex justify-between items-end pointer-events-none select-none">
+      <footer className="fixed bottom-8 sm:bottom-12 left-6 sm:left-12 right-6 sm:right-12 z-40 flex justify-start items-end pointer-events-none select-none">
         {/* Bottom-Left: Contact trigger */}
         <div className="pointer-events-auto flex items-end">
           <button
             onClick={() => setShowContact(true)}
-            className="text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
           >
             Contact ↓
           </button>
@@ -469,6 +485,7 @@ export default function App() {
               setShowContact(false);
               scrollOffsetTarget.current = 1.85;
             }}
+            onOpenMenu={() => setIsMenuOpen(true)}
           />
         )}
       </AnimatePresence>

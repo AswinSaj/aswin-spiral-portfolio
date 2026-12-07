@@ -39,40 +39,48 @@ export default function AboutScreen({
       style={{ willChange: 'transform' }}
       className={`${
         inline
-          ? 'relative min-h-screen w-full'
-          : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto'
-      } bg-[#0a0a0a] text-[#e8e6e1] overflow-x-hidden select-none`}
+          ? 'relative min-h-screen w-full bg-transparent'
+          : 'fixed inset-0 z-[55] h-screen w-screen overflow-y-auto bg-[#0a0a0a]'
+      } text-[#e8e6e1] overflow-x-hidden select-none`}
     >
-      {/* Warm ambient glows */}
-      <div
-        className="pointer-events-none fixed -bottom-36 -left-36 w-[560px] h-[560px] rounded-full opacity-55 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
-        }}
-      />
-      <div
-        className="pointer-events-none fixed -top-36 -right-36 w-[500px] h-[500px] rounded-full opacity-45 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
-        }}
-      />
+      {/* Warm ambient glows (desktop only) */}
+      {!inline && (
+        <>
+          <div
+            className="pointer-events-none fixed -bottom-36 -left-36 w-[560px] h-[560px] rounded-full opacity-55 blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
+            }}
+          />
+          <div
+            className="pointer-events-none fixed -top-36 -right-36 w-[500px] h-[500px] rounded-full opacity-45 blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
+            }}
+          />
+        </>
+      )}
 
-      <div className="relative z-10 min-h-screen flex flex-col justify-between px-6 sm:px-12 py-8 max-w-5xl mx-auto">
-        {/* Top Bar */}
-        <div className="flex justify-between items-center">
-          <span className="text-sm sm:text-[17px] font-medium tracking-wide uppercase text-white">
+      <div className="relative z-10 min-h-screen flex flex-col justify-between px-5 sm:px-8 md:px-12 py-5 sm:py-8 w-full">
+        {/* Top Bar (Full width to screen extremes) */}
+        <div className="flex justify-between items-center w-full">
+          <div className="flex-1 flex justify-start">
+            {!inline && (
+              <button
+                onClick={onBack}
+                className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <span>Home</span>
+                <ArrowUp size={13} />
+              </button>
+            )}
+          </div>
+          <span className="text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white text-center">
             ABOUT
           </span>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <button
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
-            >
-              <span>Home</span>
-              <ArrowUp size={15} />
-            </button>
+          <div className="flex-1 flex justify-end items-center">
             <button
               onClick={onOpenMenu}
               className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
@@ -83,15 +91,15 @@ export default function AboutScreen({
           </div>
         </div>
 
-        {/* Bio Statement */}
-        <div className="my-12 sm:my-16">
-          <p className="text-xl sm:text-3xl md:text-4xl font-light leading-snug tracking-tight text-[#e8e6e1] max-w-4xl">
+        {/* Bio Statement (sized to match timeline content) */}
+        <div className="my-10 sm:my-14 max-w-5xl w-full mx-auto">
+          <p className="text-base sm:text-xl font-normal leading-relaxed text-neutral-300 max-w-3xl">
             {settings.aboutBio}
           </p>
         </div>
 
         {/* Static Orange-Lit Timeline */}
-        <div className="relative pl-8 sm:pl-12 my-8 flex-1 flex flex-col justify-center">
+        <div className="relative pl-8 sm:pl-12 my-8 flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto">
           {/* Static orange gradient line */}
           <div className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#d94e28] via-[#e86b47] to-[#d94e28]/40 shadow-[0_0_12px_rgba(217,78,40,0.4)]" />
 
@@ -119,13 +127,13 @@ export default function AboutScreen({
         </div>
 
         {/* Bottom Trigger to Works */}
-        <div className="pt-8 flex justify-end">
+        <div className="pt-8 flex justify-start">
           <button
             onClick={onNext}
-            className="inline-flex items-center gap-2.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
           >
             <span>Explore Work</span>
-            <ArrowDown size={18} className="animate-bounce" />
+            <ArrowDown size={14} className="animate-bounce" />
           </button>
         </div>
       </div>

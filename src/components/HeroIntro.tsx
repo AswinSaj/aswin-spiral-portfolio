@@ -25,22 +25,28 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
         }
       }}
       className={`${
-        inline ? 'relative min-h-screen w-full' : 'fixed inset-0 z-[60] h-screen w-screen'
-      } bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
+        inline
+          ? 'relative min-h-screen w-full bg-transparent'
+          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a]'
+      } text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
     >
-      {/* Evident warm ambient glows (bottom-left & top-right) */}
-      <div
-        className="pointer-events-none absolute -bottom-36 -left-36 w-[620px] h-[620px] rounded-full opacity-60 blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(185, 58, 28, 0.65) 0%, rgba(120, 30, 15, 0.25) 45%, transparent 75%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -top-36 -right-36 w-[560px] h-[560px] rounded-full opacity-55 blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
-        }}
-      />
+      {/* Evident warm ambient glows (bottom-left & top-right, desktop only) */}
+      {!inline && (
+        <>
+          <div
+            className="pointer-events-none absolute -bottom-36 -left-36 w-[620px] h-[620px] rounded-full opacity-60 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(185, 58, 28, 0.65) 0%, rgba(120, 30, 15, 0.25) 45%, transparent 75%)',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -top-36 -right-36 w-[560px] h-[560px] rounded-full opacity-55 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(185, 58, 28, 0.6) 0%, rgba(120, 30, 15, 0.22) 45%, transparent 75%)',
+            }}
+          />
+        </>
+      )}
       {/* Top Bar */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -101,7 +107,7 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
       {/* Bottom Group: HI THERE + Explore Work */}
       <div className="relative z-10 mt-auto flex flex-col gap-8">
         {/* Middle Editorial Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between gap-3 lg:gap-6 text-center lg:text-left">
           <motion.span
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
@@ -111,24 +117,13 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
             {settings.heroTagline}
           </motion.span>
 
-          {/* Horizontal Hairline */}
+          {/* Horizontal Hairline (desktop) */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden sm:block flex-1 h-[1px] bg-neutral-800 origin-left mx-6"
+            className="hidden lg:block flex-1 h-[1px] bg-neutral-800 origin-left mx-6"
           />
-
-          {/* Accent Star */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.4, rotate: -45 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[#d94e28] text-xl leading-none select-none shrink-0"
-            aria-hidden="true"
-          >
-            ✳
-          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 12 }}
@@ -136,23 +131,23 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
             transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-2 max-w-sm"
           >
-            <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-300">
+            <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-400">
               {settings.heroLocation}
             </span>
           </motion.div>
         </div>
 
         {/* Bottom Enter Trigger */}
-        <div className="flex justify-end">
+        <div className="flex justify-start">
           <motion.button
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.9 }}
             onClick={onEnter}
-            className="inline-flex items-center gap-2.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
           >
             <span>Explore Work</span>
-            <ArrowDown size={18} className="animate-bounce" />
+            <ArrowDown size={14} className="animate-bounce" />
           </motion.button>
         </div>
       </div>

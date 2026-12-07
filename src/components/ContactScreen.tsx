@@ -1,14 +1,15 @@
 import { motion } from 'motion/react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Menu } from 'lucide-react';
 import { SiteSettings } from '../sanity/client';
 
 interface ContactScreenProps {
   settings: SiteSettings;
   onBack: () => void;
+  onOpenMenu: () => void;
   inline?: boolean;
 }
 
-export default function ContactScreen({ settings, onBack, inline = false }: ContactScreenProps) {
+export default function ContactScreen({ settings, onBack, onOpenMenu, inline = false }: ContactScreenProps) {
   return (
     <motion.section
       initial={inline ? false : { y: '100%' }}
@@ -22,36 +23,62 @@ export default function ContactScreen({ settings, onBack, inline = false }: Cont
         }
       }}
       className={`${
-        inline ? 'relative min-h-screen w-full' : 'fixed inset-0 z-[60] h-screen w-screen'
-      } bg-[#0a0a0a] text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
+        inline
+          ? 'relative min-h-screen w-full bg-transparent'
+          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a]'
+      } text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
     >
-      {/* Warm bottom-left & top-right radial glows */}
-      <div
-        className="pointer-events-none absolute -bottom-32 -left-32 w-[520px] h-[520px] rounded-full opacity-45 blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-45 blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
-        }}
-      />
+      {/* Warm bottom-left & top-right radial glows (desktop only) */}
+      {!inline && (
+        <>
+          <div
+            className="pointer-events-none absolute -bottom-32 -left-32 w-[520px] h-[520px] rounded-full opacity-45 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-45 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(185, 58, 28, 0.55) 0%, rgba(120, 30, 15, 0.2) 45%, transparent 75%)',
+            }}
+          />
+        </>
+      )}
 
-      {/* Top Bar */}
+      {/* Top Bar (Centered Heading, Back Left, Portfolio Right) */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="relative z-10 flex justify-between items-center"
       >
-        <span className="text-sm sm:text-[17px] font-medium tracking-wide uppercase text-white">
+        <div className="flex-1 flex justify-start">
+          {!inline && (
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Back to Work</span>
+              <ArrowUp size={13} />
+            </button>
+          )}
+        </div>
+        <span className="text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white text-center">
           CONTACT
         </span>
-        <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400">
-          {settings.portfolioLabel}
-        </span>
+        <div className="flex-1 flex justify-end items-center gap-4 sm:gap-6">
+          <span className="hidden sm:inline text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400">
+            {settings.portfolioLabel}
+          </span>
+          <button
+            onClick={onOpenMenu}
+            className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
+          </button>
+        </div>
       </motion.div>
 
       {/* Main Content */}
@@ -110,20 +137,13 @@ export default function ContactScreen({ settings, onBack, inline = false }: Cont
         </div>
       </div>
 
-      {/* Bottom Hairline + Back Trigger */}
+      {/* Bottom Hairline */}
       <div className="relative z-10 flex flex-col gap-4">
         <div className="w-full h-[1px] bg-neutral-800/80" />
         <div className="flex justify-between items-center">
-          <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-500">
+          <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-500">
             GET IN TOUCH
           </span>
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2.5 text-xs sm:text-base font-medium uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
-          >
-            <span>Back to Work</span>
-            <ArrowUp size={18} />
-          </button>
         </div>
       </div>
     </motion.section>

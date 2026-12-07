@@ -68,7 +68,7 @@ export default function ProjectList({ projects, onSelectProject, unmuted }: Proj
     <div
       id="project-list-board"
       onMouseMove={handleMouseMove}
-      className="w-full min-h-screen flex flex-col justify-center items-center py-32 px-6 select-none bg-black"
+      className="w-full min-h-screen flex flex-col justify-center items-center py-24 sm:py-32 px-6 select-none bg-transparent"
     >
       {/* Centered Typography List */}
       <div className="flex flex-col items-center justify-center w-full max-w-5xl space-y-2">

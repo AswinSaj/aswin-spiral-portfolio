@@ -56,16 +56,19 @@ export default function MenuSidebar({
 
           {/* Top Bar */}
           <div className="relative z-10 flex justify-between items-center">
-            <span className="text-sm sm:text-[17px] font-medium tracking-wide uppercase text-white">
+            <div className="flex-1" />
+            <span className="text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-white text-center">
               MENU
             </span>
-            <button
-              onClick={handleClose}
-              className="w-10 h-10 flex items-center justify-center rounded-full border border-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors cursor-pointer"
-              aria-label="Close menu"
-            >
-              <X size={20} />
-            </button>
+            <div className="flex-1 flex justify-end">
+              <button
+                onClick={handleClose}
+                className="w-10 h-10 flex items-center justify-center rounded-full border border-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
           </div>
 
           {/* 4 Main Navigation Options */}
