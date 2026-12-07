@@ -183,6 +183,15 @@ export default function App() {
   if (isMobileOrTablet) {
     return (
       <div className="relative w-screen h-screen overflow-y-auto overflow-x-hidden bg-[#0a0a0a] text-white select-none">
+        {/* Single Floating Sandwich Menu Button for Mobile & Tablet */}
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          className="fixed top-5 right-5 sm:top-8 sm:right-8 z-50 p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+          aria-label="Open menu"
+        >
+          <Menu size={24} />
+        </button>
+
         {/* Continuous blended ambient glows across all mobile/tablet sections */}
         <div
           className="pointer-events-none fixed -bottom-36 -left-36 w-[520px] h-[520px] rounded-full opacity-50 blur-3xl z-0"

@@ -71,13 +71,15 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
           <span className="hidden sm:inline text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400">
             {settings.portfolioLabel}
           </span>
-          <button
-            onClick={onOpenMenu}
-            className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
-            aria-label="Open menu"
-          >
-            <Menu size={24} />
-          </button>
+          {!inline && (
+            <button
+              onClick={onOpenMenu}
+              className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              aria-label="Open menu"
+            >
+              <Menu size={24} />
+            </button>
+          )}
         </div>
       </motion.div>
 

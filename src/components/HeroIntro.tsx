@@ -26,9 +26,9 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
       }}
       className={`${
         inline
-          ? 'relative min-h-screen w-full bg-transparent'
-          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a]'
-      } text-[#e8e6e1] flex flex-col justify-between px-6 sm:px-12 py-8 overflow-hidden select-none`}
+          ? 'relative min-h-screen w-full bg-transparent justify-center'
+          : 'fixed inset-0 z-[60] h-screen w-screen bg-[#0a0a0a] justify-between'
+      } text-[#e8e6e1] flex flex-col px-6 sm:px-12 py-8 overflow-hidden select-none`}
     >
       {/* Evident warm ambient glows (bottom-left & top-right, desktop only) */}
       {!inline && (
@@ -47,27 +47,33 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
           />
         </>
       )}
-      {/* Top Bar */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex justify-end items-center text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400"
-      >
-        <div className="flex items-center gap-4 sm:gap-6">
-          <span className="hidden sm:inline">{settings.portfolioLabel}</span>
-          <button
-            onClick={onOpenMenu}
-            className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
-            aria-label="Open menu"
-          >
-            <Menu size={24} />
-          </button>
-        </div>
-      </motion.div>
+      {/* Top Bar (desktop only) */}
+      {!inline && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 flex justify-end items-center text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400"
+        >
+          <div className="flex items-center gap-4 sm:gap-6">
+            <span className="hidden sm:inline">{settings.portfolioLabel}</span>
+            <button
+              onClick={onOpenMenu}
+              className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              aria-label="Open menu"
+            >
+              <Menu size={24} />
+            </button>
+          </div>
+        </motion.div>
+      )}
 
-      {/* Giant Font-Reveal Name at Top (ASWIN / SAJAN stacked) */}
-      <h1 className="relative z-10 w-full flex flex-col leading-[0.88] tracking-[-0.04em] font-medium text-[16vw] sm:text-[13vw] text-[#e8e6e1] uppercase mt-2">
+      {/* Giant Font-Reveal Name (centered on mobile/tablet, top on desktop) */}
+      <h1
+        className={`relative z-10 w-full flex flex-col leading-[0.88] tracking-[-0.04em] font-medium text-[16vw] sm:text-[13vw] text-[#e8e6e1] uppercase ${
+          inline ? 'items-center text-center mb-8' : 'mt-2'
+        }`}
+      >
         <span className="overflow-hidden flex">
           {LINE_1.map((char, idx) => (
             <motion.span
@@ -105,7 +111,7 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
       </h1>
 
       {/* Bottom Group: HI THERE + Explore Work */}
-      <div className="relative z-10 mt-auto flex flex-col gap-8">
+      <div className={`relative z-10 flex flex-col gap-8 ${inline ? '' : 'mt-auto'}`}>
         {/* Middle Editorial Row */}
         <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between gap-3 lg:gap-6 text-center lg:text-left">
           <motion.span
@@ -137,19 +143,21 @@ export default function HeroIntro({ settings, onEnter, onOpenMenu, inline = fals
           </motion.div>
         </div>
 
-        {/* Bottom Enter Trigger */}
-        <div className="flex justify-start">
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            onClick={onEnter}
-            className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
-          >
-            <span>Explore Work</span>
-            <ArrowDown size={14} className="animate-bounce" />
-          </motion.button>
-        </div>
+        {/* Bottom Enter Trigger (desktop only) */}
+        {!inline && (
+          <div className="flex justify-start">
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              onClick={onEnter}
+              className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Explore Work</span>
+              <ArrowDown size={14} className="animate-bounce" />
+            </motion.button>
+          </div>
+        )}
       </div>
     </motion.section>
   );

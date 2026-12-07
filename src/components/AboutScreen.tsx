@@ -81,13 +81,15 @@ export default function AboutScreen({
             ABOUT
           </span>
           <div className="flex-1 flex justify-end items-center">
-            <button
-              onClick={onOpenMenu}
-              className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
-              aria-label="Open menu"
-            >
-              <Menu size={24} />
-            </button>
+            {!inline && (
+              <button
+                onClick={onOpenMenu}
+                className="p-2 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                aria-label="Open menu"
+              >
+                <Menu size={24} />
+              </button>
+            )}
           </div>
         </div>
 
@@ -126,16 +128,18 @@ export default function AboutScreen({
           </div>
         </div>
 
-        {/* Bottom Trigger to Works */}
-        <div className="pt-8 flex justify-start">
-          <button
-            onClick={onNext}
-            className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
-          >
-            <span>Explore Work</span>
-            <ArrowDown size={14} className="animate-bounce" />
-          </button>
-        </div>
+        {/* Bottom Trigger to Works (desktop only) */}
+        {!inline && (
+          <div className="pt-8 flex justify-start">
+            <button
+              onClick={onNext}
+              className="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Explore Work</span>
+              <ArrowDown size={14} className="animate-bounce" />
+            </button>
+          </div>
+        )}
       </div>
     </motion.section>
   );
