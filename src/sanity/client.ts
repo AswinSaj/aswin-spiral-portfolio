@@ -49,11 +49,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 };
 
 async function fetchSanityQuery<T>(query: string): Promise<T | null> {
-  const host = import.meta.env.PROD ? 'apicdn.sanity.io' : 'api.sanity.io';
-  const url = `https://${SANITY_PROJECT_ID}.${host}/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(
     query
   )}`;
-  const res = await fetch(url, import.meta.env.PROD ? undefined : { cache: 'no-store' });
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) return null;
   const json = await res.json();
   return json.result ?? null;
@@ -95,7 +94,9 @@ export function usePortfolioData() {
     async function load() {
       try {
         const [sanitySettings, sanityProjects] = await Promise.all([
-          fetchSanityQuery<Partial<SiteSettings>>(`*[_type == "siteSettings"][0]`),
+          fetchSanityQuery<Partial<SiteSettings>>(
+            `*[_type == "siteSettings"] | order(_updatedAt desc)[0]`
+          ),
           fetchSanityQuery<SanityProjectDoc[]>(
             `*[_type == "project"] | order(order asc, _createdAt asc) {
               _id,
