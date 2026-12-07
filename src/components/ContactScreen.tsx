@@ -88,9 +88,10 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
           {/* Left: Email & Phone */}
           <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 text-xs sm:text-sm tracking-[0.15em] uppercase"
           >
             <div>
@@ -115,9 +116,10 @@ export default function ContactScreen({ settings, onBack, onOpenMenu, inline = f
 
           {/* Right: Location & Social */}
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 text-xs sm:text-sm tracking-[0.15em] uppercase md:text-right"
           >
             <div>

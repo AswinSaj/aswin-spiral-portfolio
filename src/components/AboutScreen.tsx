@@ -98,10 +98,16 @@ export default function AboutScreen({
         </div>
 
         {/* Bio Statement (sized to match timeline content) */}
-        <div className="my-10 sm:my-14 max-w-5xl w-full mx-auto">
-          <p className="text-base sm:text-xl font-normal leading-relaxed text-neutral-300 max-w-3xl">
+        <div className="my-10 sm:my-14 max-w-5xl w-full mx-auto overflow-hidden">
+          <motion.p
+            initial={{ y: '100%', opacity: 0 }}
+            whileInView={{ y: '0%', opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-xl font-normal leading-relaxed text-neutral-300 max-w-3xl"
+          >
             {settings.aboutBio}
-          </p>
+          </motion.p>
         </div>
 
         {/* Static Orange-Lit Timeline */}
@@ -113,9 +119,10 @@ export default function AboutScreen({
             {settings.timeline.map((item, idx) => (
               <motion.div
                 key={item.year}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 + idx * 0.08 }}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8"
               >
                 {/* Static orange node dot */}
